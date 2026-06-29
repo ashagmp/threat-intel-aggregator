@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CVE Search | Threat Intel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0d1117; color: #c9d1d9; padding: 20px; }
+        h1 { color: #58a6ff; }
+        input, select, button { padding: 8px; margin: 5px; border-radius: 4px; border: none; }
+        button { background: #238636; color: white; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #161b22; color: #58a6ff; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #21262d; }
+        .CRITICAL { color: #ff4444; font-weight: bold; }
+        .HIGH { color: #ff8c00; font-weight: bold; }
+        .MEDIUM { color: #ffd700; }
+        .LOW { color: #44ff44; }
+        .error { color: #ff4444; }
+        a { color: #58a6ff; }
+    </style>
+</head>
+<body>
+    <h1>CVE Search</h1>
+    <a href="/">← Back to Dashboard</a>
+
+    <form method="POST">
+        <input type="text" name="keyword" placeholder="Search keyword (e.g. apache)" value="{{ keyword }}">
+        <select name="severity">
+            <option value="">All Severities</option>
+            <option value="CRITICAL" {% if severity == 'CRITICAL' %}selected{% endif %}>Critical</option>
+            <option value="HIGH" {% if severity == 'HIGH' %}selected{% endif %}>High</option>
+            <option value="MEDIUM" {% if severity == 'MEDIUM' %}selected{% endif %}>Medium</option>
+            <option value="LOW" {% if severity == 'LOW' %}selected{% endif %}>Low</option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p class="error">Error: {{ error }}</p>
+    {% endif %}
+
+    {% if results %}
+        <p>Found {{ results|length }} results</p>
+        <table>
+            <tr>
+                <th>CVE ID</th>
+                <th>Severity</th>
+                <th>Score</th>
+                <th>Description</th>
+            </tr>
+            {% for cve in results %}
+            <tr>
+                <td><a href="https://nvd.nist.gov/vuln/detail/{{ cve.id }}" target="_blank">{{ cve.id }}</a></td>
+                <td class="{{ cve.severity }}">{{ cve.severity }}</td>
+                <td>{{ cve.score }}</td>
+                <td>{{ cve.description[:200] }}...</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
