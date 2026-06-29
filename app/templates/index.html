@@ -2,17 +2,284 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Threat Intel Aggregator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; background: #0d1117; color: #c9d1d9; padding: 40px; }
-        h1 { color: #58a6ff; }
-        a { display: inline-block; margin: 10px; padding: 12px 20px; background: #238636; color: white; border-radius: 6px; text-decoration: none; }
-        a:hover { background: #2ea043; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #080c10;
+            color: #a0aec0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Animated grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .navbar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 40px;
+            background: rgba(8,12,16,0.95);
+            border-bottom: 1px solid rgba(0,255,136,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 18px;
+            color: #00ff88;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: #ffffff; }
+
+        .status-dot {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #00ff88;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(0,255,136,0); }
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 80px 40px 60px;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: #00ff88;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span { color: #00ff88; }
+
+        .hero p {
+            font-size: 16px;
+            color: #718096;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 28px;
+            color: #00ff88;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .modules {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 0 40px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .module-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 8px;
+            padding: 28px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: #00ff88;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .module-card:hover {
+            border-color: rgba(0,255,136,0.2);
+            background: rgba(0,255,136,0.03);
+            transform: translateY(-2px);
+        }
+
+        .module-card:hover::before { opacity: 1; }
+
+        .module-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .module-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+
+        .module-desc {
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .module-tag {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: #00ff88;
+            background: rgba(0,255,136,0.08);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .module-tag.soon {
+            color: #4a5568;
+            background: rgba(255,255,255,0.04);
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: #2d3748;
+        }
     </style>
 </head>
 <body>
-    <h1>Threat Intelligence Aggregator</h1>
-    <p>SOC Analyst Dashboard</p>
-    <a href="/cve-search">CVE Search</a>
+    <nav class="navbar">
+        <div class="logo">THREAT<span>INTEL</span></div>
+        <div class="status-dot">
+            <div class="dot"></div>
+            SYSTEMS ONLINE
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-eyebrow">SOC Analyst Dashboard</div>
+        <h1>Threat Intelligence<br><span>Aggregator</span></h1>
+        <p>Centralized threat monitoring, CVE tracking, and intelligence reporting for security operations.</p>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-number">NVD</span>
+                <span class="stat-label">CVE Database</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">LIVE</span>
+                <span class="stat-label">Threat Feeds</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number">PDF</span>
+                <span class="stat-label">Report Export</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="modules">
+        <a href="/cve-search" class="module-card">
+            <span class="module-icon">🔍</span>
+            <div class="module-title">CVE Search</div>
+            <div class="module-desc">Search and filter vulnerabilities from the NVD database by keyword and severity level.</div>
+            <span class="module-tag">LIVE</span>
+        </a>
+
+        <a href="#" class="module-card">
+            <span class="module-icon">📡</span>
+            <div class="module-title">Threat Feed</div>
+            <div class="module-desc">Real-time aggregated threat intelligence from public feeds and security sources.</div>
+            <span class="module-tag soon">COMING SOON</span>
+        </a>
+
+        <a href="#" class="module-card">
+            <span class="module-icon">🔖</span>
+            <div class="module-title">Bookmarks</div>
+            <div class="module-desc">Save and organize critical threats and CVEs for further investigation.</div>
+            <span class="module-tag soon">COMING SOON</span>
+        </a>
+
+        <a href="#" class="module-card">
+            <span class="module-icon">📄</span>
+            <div class="module-title">PDF Reports</div>
+            <div class="module-desc">Generate and export professional threat intelligence reports.</div>
+            <span class="module-tag soon">COMING SOON</span>
+        </a>
+    </section>
+
+    <footer>
+        THREAT INTEL AGGREGATOR v1.0 — BUILT FOR SOC OPERATIONS
+    </footer>
 </body>
 </html>
