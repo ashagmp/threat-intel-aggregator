@@ -14,7 +14,7 @@ A SOC analyst dashboard for aggregating and analyzing cyber threat intelligence 
 - Python 3 + Flask
 - SQLite
 - HTML/CSS/JavaScript
-- NVD API, VirusTotal API
+- NVD API,
 
 ## Setup
 ```bash
@@ -27,4 +27,4 @@ python run.py
 ```
 
 ## Author
-Ashag MP — SOC Analyst in Training
+Ashag MP
