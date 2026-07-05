@@ -1,7 +1,9 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, send_file
 from app.cve_search import search_cves
 from app.threat_feed import fetch_all_threats
 from app.models import add_bookmark, get_bookmarks, delete_bookmark
+from app.pdf_report import generate_pdf
+from datetime import datetime
 
 main = Blueprint('main', __name__)
 
@@ -54,3 +56,15 @@ def add_bookmark_route():
 def delete_bookmark_route(cve_id):
     delete_bookmark(cve_id)
     return redirect(url_for('main.bookmarks'))
+
+@main.route('/export-pdf')
+def export_pdf():
+    bookmarks = get_bookmarks()
+    buffer = generate_pdf(bookmarks)
+    filename = f"threat_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
+    return send_file(
+        buffer,
+        mimetype='application/pdf',
+        as_attachment=True,
+        download_name=filename
+    )
