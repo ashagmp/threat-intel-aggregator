@@ -7,14 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background: #080c10;
-            color: #a0aec0;
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-        }
-
+        body { background: #080c10; color: #a0aec0; font-family: 'Inter', sans-serif; min-height: 100vh; }
         body::before {
             content: '';
             position: fixed;
@@ -27,225 +20,56 @@
             z-index: 0;
             pointer-events: none;
         }
-
-        .navbar {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 40px;
-            background: rgba(8,12,16,0.95);
-            border-bottom: 1px solid rgba(0,255,136,0.15);
-        }
-
-        .logo {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 18px;
-            color: #00ff88;
-            letter-spacing: 2px;
-            text-decoration: none;
-        }
-
+        .navbar { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; background: rgba(8,12,16,0.95); border-bottom: 1px solid rgba(0,255,136,0.15); }
+        .logo { font-family: 'Share Tech Mono', monospace; font-size: 18px; color: #00ff88; letter-spacing: 2px; text-decoration: none; }
         .logo span { color: #ffffff; }
-
-        .back-btn {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 12px;
-            color: #4a5568;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .back-btn { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #4a5568; text-decoration: none; transition: color 0.2s; }
         .back-btn:hover { color: #00ff88; }
-
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px;
-        }
-
-        .page-header {
-            margin-bottom: 32px;
-        }
-
-        .page-eyebrow {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 11px;
-            color: #00ff88;
-            letter-spacing: 3px;
-            margin-bottom: 8px;
-        }
-
-        .page-header h1 {
-            font-size: 32px;
-            font-weight: 600;
-            color: #ffffff;
-        }
-
-        .search-panel {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 8px;
-            padding: 24px;
-            margin-bottom: 32px;
-            display: flex;
-            gap: 12px;
-            align-items: flex-end;
-            flex-wrap: wrap;
-        }
-
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-            min-width: 200px;
-        }
-
-        label {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 11px;
-            color: #4a5568;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        input, select {
-            background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 6px;
-            padding: 10px 14px;
-            color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        input:focus, select:focus {
-            border-color: rgba(0,255,136,0.4);
-        }
-
+        .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 40px; }
+        .page-header { margin-bottom: 32px; }
+        .page-eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #00ff88; letter-spacing: 3px; margin-bottom: 8px; }
+        .page-header h1 { font-size: 32px; font-weight: 600; color: #ffffff; }
+        .search-panel { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 24px; margin-bottom: 32px; display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+        .field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 200px; }
+        label { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #4a5568; letter-spacing: 2px; text-transform: uppercase; }
+        input, select { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 10px 14px; color: #e2e8f0; font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
+        input:focus, select:focus { border-color: rgba(0,255,136,0.4); }
         select option { background: #080c10; }
-
-        .search-btn {
-            background: #00ff88;
-            color: #080c10;
-            border: none;
-            border-radius: 6px;
-            padding: 10px 28px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            font-family: 'Inter', sans-serif;
-            transition: opacity 0.2s;
-            white-space: nowrap;
-        }
-
+        .search-btn { background: #00ff88; color: #080c10; border: none; border-radius: 6px; padding: 10px 28px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.2s; white-space: nowrap; }
         .search-btn:hover { opacity: 0.85; }
-
-        .results-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-        }
-
-        .results-count {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 13px;
-            color: #4a5568;
-        }
-
+        .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+        .results-count { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #4a5568; }
         .results-count span { color: #00ff88; }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        thead tr {
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-
-        th {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 11px;
-            color: #4a5568;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            padding: 12px 16px;
-            text-align: left;
-        }
-
-        td {
-            padding: 14px 16px;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-            font-size: 13px;
-            vertical-align: top;
-        }
-
+        table { width: 100%; border-collapse: collapse; }
+        thead tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+        th { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #4a5568; letter-spacing: 2px; text-transform: uppercase; padding: 12px 16px; text-align: left; }
+        td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 13px; vertical-align: top; }
         tr:hover td { background: rgba(255,255,255,0.01); }
-
-        .cve-id {
-            font-family: 'Share Tech Mono', monospace;
-            color: #63b3ed;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
+        .cve-id { font-family: 'Share Tech Mono', monospace; color: #63b3ed; text-decoration: none; font-size: 13px; }
         .cve-id:hover { color: #00ff88; }
-
-        .badge {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-family: 'Share Tech Mono', monospace; font-size: 11px; font-weight: 600; }
         .badge-CRITICAL { background: rgba(255,50,50,0.15); color: #fc8181; border: 1px solid rgba(255,50,50,0.2); }
         .badge-HIGH { background: rgba(255,140,0,0.15); color: #f6ad55; border: 1px solid rgba(255,140,0,0.2); }
         .badge-MEDIUM { background: rgba(255,210,0,0.15); color: #f6e05e; border: 1px solid rgba(255,210,0,0.2); }
         .badge-LOW { background: rgba(0,255,136,0.1); color: #68d391; border: 1px solid rgba(0,255,136,0.2); }
         .badge-NA { background: rgba(255,255,255,0.05); color: #4a5568; border: 1px solid rgba(255,255,255,0.08); }
-
-        .score {
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 14px;
-            color: #e2e8f0;
-        }
-
+        .score { font-family: 'Share Tech Mono', monospace; font-size: 14px; color: #e2e8f0; }
         .desc { color: #718096; line-height: 1.5; }
-
-        .error-box {
-            background: rgba(255,50,50,0.08);
-            border: 1px solid rgba(255,50,50,0.2);
-            border-radius: 8px;
-            padding: 16px 20px;
-            color: #fc8181;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 13px;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: #2d3748;
-            font-family: 'Share Tech Mono', monospace;
-        }
-
+        .bookmark-btn { background: transparent; border: 1px solid rgba(0,255,136,0.3); color: #00ff88; padding: 5px 12px; border-radius: 4px; font-family: 'Share Tech Mono', monospace; font-size: 11px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .bookmark-btn:hover { background: rgba(0,255,136,0.1); }
+        .error-box { background: rgba(255,50,50,0.08); border: 1px solid rgba(255,50,50,0.2); border-radius: 8px; padding: 16px 20px; color: #fc8181; font-family: 'Share Tech Mono', monospace; font-size: 13px; }
+        .empty-state { text-align: center; padding: 60px 20px; color: #2d3748; font-family: 'Share Tech Mono', monospace; }
         .empty-state div { font-size: 40px; margin-bottom: 12px; }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <a href="/" class="logo">THREAT<span>INTEL</span></a>
-        <a href="/" class="back-btn">← BACK TO DASHBOARD</a>
+        <div class="nav-links">
+            <a href="/bookmarks" class="back-btn">🔖 BOOKMARKS</a>
+            <a href="/" class="back-btn">← DASHBOARD</a>
+        </div>
     </nav>
 
     <div class="container">
@@ -285,6 +109,7 @@
                         <th>Severity</th>
                         <th>Score</th>
                         <th>Description</th>
+                        <th>Save</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -294,6 +119,17 @@
                         <td><span class="badge badge-{{ cve.severity }}">{{ cve.severity }}</span></td>
                         <td><span class="score">{{ cve.score }}</span></td>
                         <td class="desc">{{ cve.description[:180] }}...</td>
+                        <td>
+                            <form method="POST" action="/bookmark/add">
+                                <input type="hidden" name="cve_id" value="{{ cve.id }}">
+                                <input type="hidden" name="threat" value="{{ cve.description[:100] }}">
+                                <input type="hidden" name="severity" value="{{ cve.severity }}">
+                                <input type="hidden" name="score" value="{{ cve.score }}">
+                                <input type="hidden" name="keyword" value="{{ keyword }}">
+                                <input type="hidden" name="severity_filter" value="{{ severity }}">
+                                <button type="submit" class="bookmark-btn">🔖 SAVE</button>
+                            </form>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>

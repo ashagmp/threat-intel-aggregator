@@ -1,6 +1,7 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template, request, redirect, url_for
 from app.cve_search import search_cves
 from app.threat_feed import fetch_all_threats
+from app.models import add_bookmark, get_bookmarks, delete_bookmark
 
 main = Blueprint('main', __name__)
 
@@ -12,14 +13,15 @@ def index():
 def cve_search():
     results = []
     error = None
-    keyword = ""
-    severity = ""
+    keyword = request.args.get('keyword', '')
+    severity = request.args.get('severity', '')
 
     if request.method == 'POST':
         keyword = request.form.get('keyword', '')
         severity = request.form.get('severity', '')
-        data = search_cves(keyword=keyword, severity=severity)
 
+    if keyword:
+        data = search_cves(keyword=keyword, severity=severity)
         if isinstance(data, dict) and "error" in data:
             error = data["error"]
         else:
@@ -31,3 +33,24 @@ def cve_search():
 def threat_feed():
     threats = fetch_all_threats()
     return render_template('threat_feed.html', threats=threats)
+
+@main.route('/bookmarks')
+def bookmarks():
+    items = get_bookmarks()
+    return render_template('bookmarks.html', bookmarks=items)
+
+@main.route('/bookmark/add', methods=['POST'])
+def add_bookmark_route():
+    cve_id = request.form.get('cve_id')
+    threat = request.form.get('threat')
+    severity = request.form.get('severity')
+    score = request.form.get('score')
+    keyword = request.form.get('keyword', '')
+    severity_filter = request.form.get('severity_filter', '')
+    add_bookmark(cve_id, threat, severity, score)
+    return redirect(url_for('main.cve_search', keyword=keyword, severity=severity_filter))
+
+@main.route('/bookmark/delete/<cve_id>', methods=['POST'])
+def delete_bookmark_route(cve_id):
+    delete_bookmark(cve_id)
+    return redirect(url_for('main.bookmarks'))
