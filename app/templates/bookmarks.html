@@ -23,12 +23,23 @@
         .navbar { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; background: rgba(8,12,16,0.95); border-bottom: 1px solid rgba(0,255,136,0.15); }
         .logo { font-family: 'Share Tech Mono', monospace; font-size: 18px; color: #00ff88; letter-spacing: 2px; text-decoration: none; }
         .logo span { color: #ffffff; }
+        .nav-links { display: flex; gap: 16px; align-items: center; }
         .back-btn { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #4a5568; text-decoration: none; transition: color 0.2s; }
         .back-btn:hover { color: #00ff88; }
+        .export-btn { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: #00ff88; text-decoration: none; border: 1px solid rgba(0,255,136,0.3); padding: 6px 16px; border-radius: 4px; transition: all 0.2s; }
+        .export-btn:hover { background: rgba(0,255,136,0.1); }
         .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 40px; }
         .page-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
         .page-eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #00ff88; letter-spacing: 3px; margin-bottom: 8px; }
         .page-header h1 { font-size: 32px; font-weight: 600; color: #ffffff; }
+        .alert-panel { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 20px 24px; margin-bottom: 24px; display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+        .alert-panel label { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #4a5568; letter-spacing: 2px; display: block; margin-bottom: 6px; }
+        .alert-panel input { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 10px 14px; color: #e2e8f0; font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; min-width: 280px; }
+        .alert-panel input:focus { border-color: rgba(0,255,136,0.4); }
+        .alert-btn { background: transparent; border: 1px solid rgba(0,255,136,0.4); color: #00ff88; padding: 10px 24px; border-radius: 6px; font-family: 'Share Tech Mono', monospace; font-size: 12px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .alert-btn:hover { background: rgba(0,255,136,0.1); }
+        .success-box { background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.2); border-radius: 8px; padding: 12px 20px; color: #00ff88; font-family: 'Share Tech Mono', monospace; font-size: 12px; margin-bottom: 20px; }
+        .error-box { background: rgba(255,50,50,0.08); border: 1px solid rgba(255,50,50,0.2); border-radius: 8px; padding: 12px 20px; color: #fc8181; font-family: 'Share Tech Mono', monospace; font-size: 12px; margin-bottom: 20px; }
         .count-badge { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #4a5568; margin-bottom: 16px; }
         .count-badge span { color: #00ff88; }
         table { width: 100%; border-collapse: collapse; }
@@ -57,8 +68,10 @@
 <body>
     <nav class="navbar">
         <a href="/" class="logo">THREAT<span>INTEL</span></a>
-        <a href="/" class="back-btn">← BACK TO DASHBOARD</a>
-        <a href="/export-pdf" class="back-btn" style="color:#00ff88; border:1px solid rgba(0,255,136,0.3); padding:6px 16px; border-radius:4px;">📄 EXPORT PDF</a>
+        <div class="nav-links">
+            <a href="/export-pdf" class="export-btn">📄 EXPORT PDF</a>
+            <a href="/" class="back-btn">← DASHBOARD</a>
+        </div>
     </nav>
 
     <div class="container">
@@ -68,6 +81,23 @@
                 <h1>Bookmarks</h1>
             </div>
         </div>
+
+        <!-- Email Alert Panel -->
+        <form class="alert-panel" method="POST" action="/send-alert">
+            <div>
+                <label>SEND EMAIL ALERT</label>
+                <input type="email" name="receiver_email" placeholder="Enter receiver email address" required>
+            </div>
+            <button type="submit" class="alert-btn">🚨 SEND ALERT</button>
+        </form>
+
+        {% if alert_sent %}
+            <div class="success-box">✓ Alert sent successfully to {{ alert_sent }}</div>
+        {% endif %}
+
+        {% if alert_error %}
+            <div class="error-box">⚠ {{ alert_error }}</div>
+        {% endif %}
 
         {% if bookmarks %}
             <div class="count-badge">Showing <span>{{ bookmarks|length }}</span> saved vulnerabilities</div>

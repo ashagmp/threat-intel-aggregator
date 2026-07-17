@@ -1,8 +1,9 @@
-from flask import Blueprint, render_template, request, redirect, url_for, send_file
+from flask import Blueprint, render_template, request, redirect, url_for, send_file, flash
 from app.cve_search import search_cves
 from app.threat_feed import fetch_all_threats
 from app.models import add_bookmark, get_bookmarks, delete_bookmark
 from app.pdf_report import generate_pdf
+from app.email_alert import send_alert
 from datetime import datetime
 
 main = Blueprint('main', __name__)
@@ -39,7 +40,9 @@ def threat_feed():
 @main.route('/bookmarks')
 def bookmarks():
     items = get_bookmarks()
-    return render_template('bookmarks.html', bookmarks=items)
+    alert_sent = request.args.get('alert_sent')
+    alert_error = request.args.get('alert_error')
+    return render_template('bookmarks.html', bookmarks=items, alert_sent=alert_sent, alert_error=alert_error)
 
 @main.route('/bookmark/add', methods=['POST'])
 def add_bookmark_route():
@@ -62,9 +65,16 @@ def export_pdf():
     bookmarks = get_bookmarks()
     buffer = generate_pdf(bookmarks)
     filename = f"threat_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
-    return send_file(
-        buffer,
-        mimetype='application/pdf',
-        as_attachment=True,
-        download_name=filename
-    )
+    return send_file(buffer, mimetype='application/pdf', as_attachment=True, download_name=filename)
+
+@main.route('/send-alert', methods=['POST'])
+def send_alert_route():
+    receiver_email = request.form.get('receiver_email')
+    bookmarks = get_bookmarks()
+    if not bookmarks:
+        return redirect(url_for('main.bookmarks', alert_error='No bookmarks to send'))
+    success = send_alert(receiver_email, bookmarks)
+    if success:
+        return redirect(url_for('main.bookmarks', alert_sent=receiver_email))
+    else:
+        return redirect(url_for('main.bookmarks', alert_error='Failed to send email'))
