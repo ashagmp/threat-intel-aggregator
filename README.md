@@ -5,7 +5,6 @@ A SOC analyst dashboard for aggregating and analyzing cyber threat intelligence 
 ## Features
 - CVE search and severity filtering (NVD API)
 - Real-time threat feed dashboard
-- Trend visualization
 - Bookmark system for saving threats
 - PDF report export
 - Email alerts
